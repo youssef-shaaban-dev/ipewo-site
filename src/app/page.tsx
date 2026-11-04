@@ -16,6 +16,10 @@ export default function RootPage() {
         <link rel="alternate" hrefLang="ar" href="https://ipewofilters.com/ar/" />
         <link rel="alternate" hrefLang="en" href="https://ipewofilters.com/en/" />
         <link rel="alternate" hrefLang="x-default" href="https://ipewofilters.com/ar/" />
+        <link rel="icon" href="/favicon.ico" sizes="any" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
       </head>
       <body style={{ margin: 0, padding: 0, fontFamily: "sans-serif", backgroundColor: "#f8fafc" }}>
         <script
