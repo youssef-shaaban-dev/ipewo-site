@@ -13,7 +13,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   setRequestLocale(locale);
-  return buildPageMetadata({ locale, path: "products", seoKey: "products" });
+  return buildPageMetadata({ locale, path: "products", arPath: "الفلاتر", enPath: "filters", seoKey: "products" });
 }
 
 export default async function ProductsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -36,12 +36,17 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
-            {productsData.map((category) => (
-              <Link
-                key={category.id}
-                href={`/${locale}/products/${category.id}`}
-                className="group flex flex-col bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 hover:-translate-y-1"
-              >
+            {productsData.map((category) => {
+              const catSlug = locale === "ar" ? (category.slugAr || category.id) : (category.slugEn || category.id);
+              const href = locale === "ar"
+                ? `/${locale}/الفلاتر/${catSlug}`
+                : `/${locale}/filters/${catSlug}`;
+              return (
+                <Link
+                  key={category.id}
+                  href={href}
+                  className="group flex flex-col bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 hover:-translate-y-1"
+                >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 flex items-center justify-center p-6">
                   {category.images && category.images.length > 0 ? (
                     <Image
@@ -74,7 +79,7 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
                   </div>
                 </div>
               </Link>
-            ))}
+            ); })}
           </div>
         </div>
       </section>

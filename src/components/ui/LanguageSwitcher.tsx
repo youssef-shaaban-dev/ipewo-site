@@ -4,6 +4,7 @@ import { useLocale } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/routing";
 import { Globe } from "lucide-react";
 import { useTransition } from "react";
+import { switchProductLocaleUrl } from "@/data/products";
 
 export default function LanguageSwitcher() {
   const locale = useLocale();
@@ -13,8 +14,9 @@ export default function LanguageSwitcher() {
 
   const toggleLanguage = () => {
     const nextLocale = locale === "ar" ? "en" : "ar";
+    const targetPath = switchProductLocaleUrl(pathname, nextLocale);
     startTransition(() => {
-      router.replace(pathname, { locale: nextLocale });
+      router.replace(targetPath, { locale: nextLocale });
     });
   };
 

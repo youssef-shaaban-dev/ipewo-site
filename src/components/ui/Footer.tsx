@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import NextLink from "next/link";
 import { Link } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
 import LanguageSwitcher from "./LanguageSwitcher";
@@ -82,9 +83,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#products" className="hover:text-cyan-400 transition-colors">
+                <NextLink
+                  href={locale === "ar" ? "/ar/الفلاتر" : "/en/filters"}
+                  className="hover:text-cyan-400 transition-colors"
+                >
                   {navT("products")}
-                </Link>
+                </NextLink>
               </li>
               <li>
                 <Link href="/clients" className="hover:text-cyan-400 transition-colors">
@@ -111,29 +115,44 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3 text-sm sm:text-base font-semibold text-slate-300">
               <li>
-                <Link href="#products" className="hover:text-cyan-400 transition-colors">
+                <NextLink
+                  href={locale === "ar" ? "/ar/الفلاتر/الفلاتر-الابتدائية" : "/en/filters/pre-filters"}
+                  className="hover:text-cyan-400 transition-colors"
+                >
                   {navT("primaryFilters")}
-                </Link>
+                </NextLink>
               </li>
               <li>
-                <Link href="#products" className="hover:text-cyan-400 transition-colors">
+                <NextLink
+                  href={locale === "ar" ? "/ar/الفلاتر/الفلاتر-الهيبا" : "/en/filters/hepa"}
+                  className="hover:text-cyan-400 transition-colors"
+                >
                   {navT("hepaFilters")}
-                </Link>
+                </NextLink>
               </li>
               <li>
-                <Link href="#products" className="hover:text-cyan-400 transition-colors">
+                <NextLink
+                  href={locale === "ar" ? "/ar/الفلاتر/رولات-فلاتر-الدهان" : "/en/filters/paint-booth-rolls"}
+                  className="hover:text-cyan-400 transition-colors"
+                >
                   {navT("paintRolls")}
-                </Link>
+                </NextLink>
               </li>
               <li>
-                <Link href="#products" className="hover:text-cyan-400 transition-colors">
+                <NextLink
+                  href={locale === "ar" ? "/ar/الفلاتر/المهمات-اللازمة-لتصنيع-الفلاتر" : "/en/filters/filter-equipment"}
+                  className="hover:text-cyan-400 transition-colors"
+                >
                   {navT("manufacturingEquipment")}
-                </Link>
+                </NextLink>
               </li>
               <li>
-                <Link href="#products" className="hover:text-cyan-400 transition-colors">
+                <NextLink
+                  href={locale === "ar" ? "/ar/الفلاتر/الاستيراد" : "/en/filters/cat-9"}
+                  className="hover:text-cyan-400 transition-colors"
+                >
                   {navT("import")}
-                </Link>
+                </NextLink>
               </li>
             </ul>
 

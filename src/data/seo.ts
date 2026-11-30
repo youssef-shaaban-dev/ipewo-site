@@ -246,6 +246,8 @@ export const pageSeoData: Record<string, SeoItem> = {
 export function buildPageMetadata({
   locale,
   path = "",
+  arPath,
+  enPath,
   seoKey,
   fallbackTitle,
   fallbackDesc,
@@ -253,6 +255,8 @@ export function buildPageMetadata({
 }: {
   locale: string;
   path?: string;
+  arPath?: string;
+  enPath?: string;
   seoKey?: string;
   fallbackTitle?: string;
   fallbackDesc?: string;
@@ -276,8 +280,11 @@ export function buildPageMetadata({
 
   // Normalized path with trailing slash
   const cleanPath = path ? path.replace(/^\/+|\/+$/g, "") : "";
-  const arUrl = cleanPath ? `${SITE_URL}/ar/${cleanPath}/` : `${SITE_URL}/ar/`;
-  const enUrl = cleanPath ? `${SITE_URL}/en/${cleanPath}/` : `${SITE_URL}/en/`;
+  const cleanAr = arPath ? arPath.replace(/^\/+|\/+$/g, "") : cleanPath;
+  const cleanEn = enPath ? enPath.replace(/^\/+|\/+$/g, "") : cleanPath;
+
+  const arUrl = cleanAr ? `${SITE_URL}/ar/${cleanAr}/` : `${SITE_URL}/ar/`;
+  const enUrl = cleanEn ? `${SITE_URL}/en/${cleanEn}/` : `${SITE_URL}/en/`;
   const canonicalUrl = isAr ? arUrl : enUrl;
 
   const defaultKeywords = isAr

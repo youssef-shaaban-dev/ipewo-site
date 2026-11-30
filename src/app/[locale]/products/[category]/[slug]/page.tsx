@@ -1,35 +1,40 @@
-import { productsData } from "@/data/products";
+import { productsData, findCategory, findSubProduct, getCategorySlug } from "@/data/products";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import ProductGallery from "@/components/ui/ProductGallery";
 import ParsedText from "@/components/ui/ParsedText";
 import { setRequestLocale } from "next-intl/server";
-import { routing } from "@/i18n/routing";
 import type { Metadata } from "next";
 import { buildPageMetadata } from "@/data/seo";
 
-export async function generateStaticParams({
-  params,
-}: {
-  params?: { locale?: string; category?: string };
-} = {}) {
-  if (params?.category) {
-    const cat = productsData.find((c) => c.id === params.category);
-    if (!cat || !cat.subProducts) return [];
-    return cat.subProducts.map((sub) => ({ slug: sub.id }));
-  }
-
+export async function generateStaticParams() {
   const result: { locale: string; category: string; slug: string }[] = [];
-  for (const locale of routing.locales) {
-    for (const cat of productsData) {
-      if (cat.subProducts) {
-        for (const sub of cat.subProducts) {
+
+  for (const cat of productsData) {
+    if (cat.subProducts) {
+      for (const sub of cat.subProducts) {
+        // English route
+        result.push({
+          locale: "en",
+          category: cat.id,
+          slug: sub.id,
+        });
+
+        // Arabic route with Arabic slugs
+        if (cat.slugAr && sub.slugAr) {
           result.push({
-            locale,
-            category: cat.id,
-            slug: sub.id,
+            locale: "ar",
+            category: encodeURIComponent(cat.slugAr),
+            slug: encodeURIComponent(sub.slugAr),
           });
         }
+
+        // Arabic route with English IDs fallback
+        result.push({
+          locale: "ar",
+          category: cat.id,
+          slug: sub.id,
+        });
       }
     }
   }
@@ -43,8 +48,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, category, slug } = await params;
   setRequestLocale(locale);
-  const catData = productsData.find((c) => c.id === category);
-  const productData = catData?.subProducts?.find((s) => s.id === slug);
+  const catData = findCategory(category);
+  const productData = catData ? findSubProduct(catData, slug) : undefined;
 
   const fallbackTitle = productData
     ? (locale === "ar" ? `${productData.nameAr} | إبيو IPEWO` : `${productData.nameEn} | IPEWO`)
@@ -56,10 +61,16 @@ export async function generateMetadata({
     : undefined;
   const fallbackImage = productData?.images?.[0];
 
+  const arCatSlug = catData?.slugAr || catData?.id || category;
+  const enCatSlug = catData?.slugEn || catData?.id || category;
+  const arSubSlug = productData?.slugAr || productData?.id || slug;
+  const enSubSlug = productData?.slugEn || productData?.id || slug;
+
   return buildPageMetadata({
     locale,
-    path: `products/${category}/${slug}`,
-    seoKey: `product/${category}/${slug}`,
+    arPath: `الفلاتر/${arCatSlug}/${arSubSlug}`,
+    enPath: `filters/${enCatSlug}/${enSubSlug}`,
+    seoKey: `product/${catData?.id || category}/${productData?.id || slug}`,
     fallbackTitle,
     fallbackDesc,
     fallbackImage,
@@ -69,14 +80,15 @@ export async function generateMetadata({
 export default async function SubProductPage({ params }: { params: Promise<{ locale: string; category: string; slug: string }> }) {
   const { locale, category, slug } = await params;
   setRequestLocale(locale);
-  const catData = productsData.find((c) => c.id === category);
+  const catData = findCategory(category);
   if (!catData) notFound();
 
-  const productData = catData.subProducts?.find((s) => s.id === slug);
+  const productData = findSubProduct(catData, slug);
   if (!productData) notFound();
 
   const isRtl = locale === "ar";
   const title = isRtl ? productData.nameAr : productData.nameEn;
+  const currentCatSlug = getCategorySlug(catData, locale);
 
   return (
     <main className="min-h-screen bg-slate-50">
@@ -84,11 +96,11 @@ export default async function SubProductPage({ params }: { params: Promise<{ loc
         <div className="max-w-7xl mx-auto">
           {/* Breadcrumb */}
           <div className="mb-12 text-sm font-medium text-slate-500 flex items-center gap-2">
-            <Link href={`/${locale}/products`} className="hover:text-blue-600 transition-colors">
-              {isRtl ? "المنتجات والخدمات" : "Products & Services"}
+            <Link href={locale === "ar" ? `/${locale}/الفلاتر` : `/${locale}/filters`} className="hover:text-blue-600 transition-colors">
+              {isRtl ? "الفلاتر" : "Filters"}
             </Link>
             <span>/</span>
-            <Link href={`/${locale}/products/${category}`} className="hover:text-blue-600 transition-colors">
+            <Link href={locale === "ar" ? `/${locale}/الفلاتر/${currentCatSlug}` : `/${locale}/filters/${currentCatSlug}`} className="hover:text-blue-600 transition-colors">
               {isRtl ? catData.nameAr : catData.nameEn}
             </Link>
             <span>/</span>

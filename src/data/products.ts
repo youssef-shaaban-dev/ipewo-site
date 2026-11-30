@@ -2,6 +2,8 @@ export interface Product {
   id: string;
   nameEn: string;
   nameAr: string;
+  slugAr?: string;
+  slugEn?: string;
   descEn?: string;
   descAr?: string;
   images?: string[];
@@ -17,6 +19,8 @@ export const productsData: Category[] = [
     id: "pre-filters",
     nameEn: "Pre-filters",
     nameAr: "الفلاتر الابتدائية",
+    slugAr: "الفلاتر-الابتدائية",
+    slugEn: "pre-filters",
     isCategory: true,
     images: ["/images/catalog/pre-filters-1.webp"],
     subProducts: [
@@ -24,6 +28,8 @@ export const productsData: Category[] = [
         id: "aluminum",
         nameEn: "Aluminum filters",
         nameAr: "الفلاتر الالومنيوم",
+        slugAr: "الفلاتر-الالومنيوم",
+        slugEn: "aluminum",
         images: ["/images/catalog/pre-filters-aluminum-1.webp", "/images/catalog/pre-filters-aluminum-2.webp", "/images/catalog/pre-filters-aluminum-3.webp", "/images/catalog/pre-filters-aluminum-4.webp", "/images/catalog/pre-filters-aluminum-5.webp", "/images/catalog/pre-filters-aluminum-6.webp"],
         descAr: `فلاترالالومنيوم :Class G2
 
@@ -71,6 +77,8 @@ export const productsData: Category[] = [
         id: "felt",
         nameEn: "Plated filters",
         nameAr: "الفلاتر اللباد",
+        slugAr: "الفلاتر-اللباد",
+        slugEn: "felt",
         images: ["/images/catalog/pre-filters-felt-1.webp", "/images/catalog/pre-filters-felt-2.webp", "/images/catalog/pre-filters-felt-3.webp"],
         descAr: `فلاتراللباد : Class G3/G4
 
@@ -94,6 +102,8 @@ export const productsData: Category[] = [
         id: "cardboard",
         nameEn: "Cardboard filters",
         nameAr: "الفلاتر الكرتون",
+        slugAr: "الفلاتر-الكرتون",
+        slugEn: "cardboard",
         images: ["/images/catalog/pre-filters-cardboard-1.webp", "/images/catalog/pre-filters-cardboard-2.webp", "/images/catalog/pre-filters-cardboard-3.webp", "/images/catalog/pre-filters-cardboard-4.webp"],
         descAr: `- فلاتر الكرتون : : Class G4
 
@@ -122,6 +132,8 @@ export const productsData: Category[] = [
         id: "carbon",
         nameEn: "Carbon filters",
         nameAr: "فلاتر الكربون",
+        slugAr: "فلاتر-الكربون",
+        slugEn: "carbon",
         images: ["/images/catalog/pre-filters-carbon-1.webp", "/images/catalog/pre-filters-carbon-2.webp", "/images/catalog/pre-filters-carbon-3.webp"],
         descAr: `فلاتر الكربون :Active Carbon Filters
 
@@ -137,7 +149,9 @@ export const productsData: Category[] = [
       {
         id: "fan-coil",
         nameEn: "Fan coil filters",
-        nameAr: "Fan coil filters",
+        nameAr: "فلاتر الفان كويل",
+        slugAr: "فلاتر-الفان-كويل",
+        slugEn: "fan-coil",
         images: ["/images/catalog/pre-filters-fan-coil-1.webp", "/images/catalog/pre-filters-fan-coil-2.webp", "/images/catalog/pre-filters-fan-coil-3.webp"],
         descAr: `فلاتر وحدات FAN COIL UNITS( G2) :
 
@@ -183,7 +197,9 @@ export const productsData: Category[] = [
       {
         id: "fiberglass",
         nameEn: "Fiberglass filters",
-        nameAr: "Fiber glass filters",
+        nameAr: "فلاتر الفيبر جلاس",
+        slugAr: "فلاتر-الفيبر-جلاس",
+        slugEn: "fiberglass",
         images: ["/images/catalog/pre-filters-fiberglass-1.webp", "/images/catalog/pre-filters-fiberglass-2.webp"],
         descAr: `فلاتر الفيبر جلاس :
 
@@ -218,6 +234,8 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
     id: "bag-and-rigid",
     nameEn: "Bag and rigid filters",
     nameAr: "فلاتر الباج والريجد",
+    slugAr: "فلاتر-الباج-والريجد",
+    slugEn: "bag-and-rigid",
     isCategory: true,
     images: ["/images/catalog/bag-and-rigid-1.webp", "/images/catalog/bag-and-rigid-2.webp", "/images/catalog/bag-and-rigid-3.webp", "/images/catalog/bag-and-rigid-4.webp", "/images/catalog/bag-and-rigid-5.webp", "/images/catalog/bag-and-rigid-6.webp", "/images/catalog/bag-and-rigid-7.webp", "/images/catalog/bag-and-rigid-8.webp", "/images/catalog/bag-and-rigid-9.webp"],
     descAr: `الفلاتر الباج : Pocket filters ( bag filters ) F5-F6-F7-F8
@@ -254,7 +272,9 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
   {
     id: "foam",
     nameEn: "Foam filters",
-    nameAr: "Foam filters",
+    nameAr: "فلاتر الفوم",
+    slugAr: "فلاتر-الفوم",
+    slugEn: "foam",
     isCategory: true,
     images: ["/images/catalog/foam-1.webp", "/images/catalog/foam-2.webp", "/images/catalog/foam-3.webp"],
     descAr: `- فلاتر الفوم :
@@ -279,13 +299,17 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
     id: "hepa",
     nameEn: "HEPA filters",
     nameAr: "الفلاتر الهيبا",
+    slugAr: "الفلاتر-الهيبا",
+    slugEn: "hepa",
     isCategory: true,
     images: ["/images/catalog/hepa-1.webp"],
     subProducts: [
       {
         id: "v-shape",
         nameEn: "V-shape",
-        nameAr: "V-shape",
+        nameAr: "فلاتر V-Shape",
+        slugAr: "فلاتر-v-shape",
+        slugEn: "v-shape",
         images: ["/images/catalog/hepa-v-shape-1.webp", "/images/catalog/hepa-v-shape-2.webp"],
         descAr: `1-Abslute HEPA filter V-Shape ( H13-H14)
 
@@ -315,7 +339,9 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
       {
         id: "abslute-mini-plate",
         nameEn: "Absolute (mini-pleat)",
-        nameAr: "Absolute (mini-pleat)",
+        nameAr: "فلاتر ابسيولوت ميني بليت",
+        slugAr: "فلاتر-ابسيولوت-ميني-بليت",
+        slugEn: "abslute-mini-plate",
         images: ["/images/catalog/hepa-abslute-mini-plate-1.webp", "/images/catalog/hepa-abslute-mini-plate-2.webp"],
         descAr: `2- Abslute HEPA filter(H13- H14)
 
@@ -335,7 +361,9 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
       {
         id: "terminal",
         nameEn: "Terminal",
-        nameAr: "Terminal",
+        nameAr: "فلاتر تيرمينال",
+        slugAr: "فلاتر-تيرمينال",
+        slugEn: "terminal",
         images: ["/images/catalog/hepa-terminal-1.webp", "/images/catalog/hepa-terminal-2.webp"],
         descAr: `3-Terminal abslute HEPA filter ( H14 )   (  ذو الرقبة ) HEPA HOOD
 
@@ -363,7 +391,9 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
       {
         id: "deep-plate",
         nameEn: "Deep Plate",
-        nameAr: "Deep Plate",
+        nameAr: "فلاتر ديب بليت",
+        slugAr: "فلاتر-ديب-بليت",
+        slugEn: "deep-plate",
         images: ["/images/catalog/hepa-deep-plate-1.webp", "/images/catalog/hepa-deep-plate-2.webp"],
         descAr: `Deep pleat absolute HEPA filter (ALUMINUM SEPERATOR)
 
@@ -391,7 +421,9 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
       {
         id: "high-temprature-filters",
         nameEn: "High Temperature Filters",
-        nameAr: "High Temperature Filters",
+        nameAr: "فلاتر درجات الحرارة العالية",
+        slugAr: "فلاتر-درجات-الحرارة-العالية",
+        slugEn: "high-temprature-filters",
         images: ["/images/catalog/hepa-high-temprature-filters-1.webp"],
         descAr: `High-Temperature Filters
           فلاتر درجات الحرارة العالية
@@ -403,7 +435,9 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
       {
         id: "ulpa-filters",
         nameEn: "ULPA Filters",
-        nameAr: "ULPA Filters",
+        nameAr: "فلاتر ألبا فائقة الكفاءة",
+        slugAr: "فلاتر-البا",
+        slugEn: "ulpa-filters",
         images: ["/images/catalog/hepa-ulpa-filters-1.webp", "/images/catalog/hepa-ulpa-filters-2.webp"],
         descAr: `Ulpa Filters
 
@@ -428,6 +462,8 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
     id: "paint-booth-rolls",
     nameEn: "Paint booth filters rolls",
     nameAr: "رولات فلاتر الدهان",
+    slugAr: "رولات-فلاتر-الدهان",
+    slugEn: "paint-booth-rolls",
     isCategory: true,
     images: ["/images/catalog/paint-booth-rolls-1.webp", "/images/catalog/paint-booth-rolls-2.webp", "/images/catalog/paint-booth-rolls-3.webp", "/images/catalog/paint-booth-rolls-4.webp", "/images/catalog/paint-booth-rolls-5.webp", "/images/catalog/paint-booth-rolls-6.webp", "/images/catalog/paint-booth-rolls-7.webp", "/images/catalog/paint-booth-rolls-8.webp"],
     descAr: `متوفر جميع الرولات الخاصة بغرف الدهان :
@@ -461,7 +497,9 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
   {
     id: "dust-collectors",
     nameEn: "Dust collector filters",
-    nameAr: "Dust Collectors filters",
+    nameAr: "فلاتر مجمعات الأتربة",
+    slugAr: "فلاتر-مجمعات-الاتربة",
+    slugEn: "dust-collectors",
     isCategory: true,
     images: ["/images/catalog/dust-collectors-1.webp", "/images/catalog/dust-collectors-2.webp", "/images/catalog/dust-collectors-3.webp", "/images/catalog/dust-collectors-4.webp", "/images/catalog/dust-collectors-5.webp"],
     descAr: `فلاتر لمجمع الاتربة والمواد الدقيقة
@@ -474,6 +512,8 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
     id: "filter-equipment",
     nameEn: "Filters manufacturing equipments",
     nameAr: "المهمات اللازمة لتصنيع الفلاتر",
+    slugAr: "المهمات-اللازمة-لتصنيع-الفلاتر",
+    slugEn: "filter-equipment",
     isCategory: true,
     images: ["/images/catalog/filter-equipment-1.webp", "/images/catalog/filter-equipment-2.webp", "/images/catalog/filter-equipment-3.webp", "/images/catalog/filter-equipment-4.webp", "/images/catalog/filter-equipment-5.webp", "/images/catalog/filter-equipment-6.webp", "/images/catalog/filter-equipment-7.webp"],
     descAr: `توريد وتصنيع المهمات اللازمة لتصنيع الفلاتر
@@ -493,8 +533,10 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
   },
   {
     id: "cat-5",
-    nameAr: "خامات الفلاتر",
+    nameAr: "خامات فلاتر التكييف المركزي",
     nameEn: "Filters materials",
+    slugAr: "خامات-فلاتر-التكييف-المركزي",
+    slugEn: "cat-5",
     isCategory: true,
     images: ["/images/catalog/cat-5-1.webp", "/images/catalog/cat-5-2.webp", "/images/catalog/cat-5-3.webp", "/images/catalog/cat-5-4.webp", "/images/catalog/cat-5-5.webp", "/images/catalog/cat-5-6.webp", "/images/catalog/cat-5-7.webp", "/images/catalog/cat-5-8.webp", "/images/catalog/cat-5-9.webp", "/images/catalog/cat-5-10.webp", "/images/catalog/cat-5-11.webp"],
     descAr: `خامات الفلاتر Raw Roll Filters   :
@@ -524,6 +566,8 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
     id: "cat-9",
     nameEn: "Importing",
     nameAr: "الاستيراد",
+    slugAr: "الاستيراد",
+    slugEn: "cat-9",
     isCategory: true,
     images: ["/images/catalog/cat-9-1.webp", "/images/catalog/cat-9-2.webp", "/images/catalog/cat-9-3.webp", "/images/catalog/cat-9-4.webp", "/images/catalog/cat-9-5.webp", "/images/catalog/cat-9-7.webp", "/images/catalog/cat-9-8.webp", "/images/catalog/cat-9-9.webp", "/images/catalog/cat-9-10.webp", "/images/catalog/cat-9-11.webp", "/images/catalog/cat-9-12.webp"],
     subProducts: [],
@@ -547,7 +591,9 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
   {
     id: "cat-10",
     nameEn: "Sectors using filters",
-    nameAr: "القطاعات اللتي تستخدم الفلاتر",
+    nameAr: "القطاعات التي تستخدم فلاتر التكييف المركزي",
+    slugAr: "القطاعات-التي-تستخدم-فلاتر-التكييف-المركزي",
+    slugEn: "cat-10",
     isCategory: true,
     images: ["/images/catalog/cat-10-1.webp", "/images/catalog/cat-10-2.webp", "/images/catalog/cat-10-3.webp", "/images/catalog/cat-10-4.webp", "/images/catalog/cat-10-5.webp", "/images/catalog/cat-10-6.webp"],
     subProducts: [],
@@ -569,7 +615,9 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
   {
     id: "cat-11",
     nameEn: "Idea about filters",
-    nameAr: "نبذة عن الفلاتر",
+    nameAr: "نبذة عن فلاتر التكييف المركزي",
+    slugAr: "نبذة-عن-فلاتر-التكييف-المركزي",
+    slugEn: "cat-11",
     isCategory: true,
     images: [
       "/images/catalog/cat-11-1.webp",
@@ -602,3 +650,112 @@ Structure and Mechanism: The panel filter usually consists of a frame made of ca
       EN 1822:2009 - This standard covers HEPA filtration`
   }
 ];
+
+
+export function getCategorySlug(cat: Category, locale: string): string {
+  if (locale === "ar") {
+    return cat.slugAr || cat.nameAr.trim().replace(/\s+/g, "-");
+  }
+  return cat.slugEn || cat.id;
+}
+
+export function getProductSlug(product: Product, locale: string): string {
+  if (locale === "ar") {
+    return product.slugAr || product.nameAr.trim().replace(/\s+/g, "-");
+  }
+  return product.slugEn || product.id;
+}
+
+export function normalizeSlug(str: string): string {
+  let decoded = str || "";
+  try {
+    while (decoded.includes("%")) {
+      const next = decodeURIComponent(decoded);
+      if (next === decoded) break;
+      decoded = next;
+    }
+  } catch {
+    // ignore malformed URI
+  }
+  return decoded
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function findCategory(categorySlug: string): Category | undefined {
+  const normalized = normalizeSlug(categorySlug);
+  return productsData.find((cat) => {
+    const id = normalizeSlug(cat.id);
+    const slugAr = normalizeSlug(cat.slugAr || "");
+    const slugEn = normalizeSlug(cat.slugEn || "");
+    const nameAr = normalizeSlug(cat.nameAr);
+    const nameEn = normalizeSlug(cat.nameEn);
+    return (
+      id === normalized ||
+      slugAr === normalized ||
+      slugEn === normalized ||
+      nameAr === normalized ||
+      nameEn === normalized
+    );
+  });
+}
+
+export function findSubProduct(cat: Category, subSlug: string): Product | undefined {
+  const normalized = normalizeSlug(subSlug);
+  return cat.subProducts?.find((sub) => {
+    const id = normalizeSlug(sub.id);
+    const slugAr = normalizeSlug(sub.slugAr || "");
+    const slugEn = normalizeSlug(sub.slugEn || "");
+    const nameAr = normalizeSlug(sub.nameAr);
+    const nameEn = normalizeSlug(sub.nameEn);
+    return (
+      id === normalized ||
+      slugAr === normalized ||
+      slugEn === normalized ||
+      nameAr === normalized ||
+      nameEn === normalized
+    );
+  });
+}
+
+export function switchProductLocaleUrl(
+  pathname: string,
+  targetLocale: "ar" | "en"
+): string {
+  let decoded = pathname;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    // ignore
+  }
+  const clean = decoded.replace(/^\/+|\/+$/g, "");
+  const parts = clean.split("/");
+
+  if (parts[0] === "ar" || parts[0] === "en") {
+    parts.shift();
+  }
+
+  const baseSegment = targetLocale === "ar" ? "الفلاتر" : "filters";
+
+  if (parts[0] === "products" || parts[0] === "filters" || parts[0] === "الفلاتر" || parts[0] === "المنتجات") {
+    if (parts.length >= 2) {
+      const cat = findCategory(parts[1]);
+      if (cat) {
+        const targetCatSlug = targetLocale === "ar" ? (cat.slugAr || cat.id) : (cat.slugEn || cat.id);
+        if (parts.length >= 3) {
+          const sub = findSubProduct(cat, parts[2]);
+          if (sub) {
+            const targetSubSlug = targetLocale === "ar" ? (sub.slugAr || sub.id) : (sub.slugEn || sub.id);
+            return `/${baseSegment}/${targetCatSlug}/${targetSubSlug}`;
+          }
+        }
+        return `/${baseSegment}/${targetCatSlug}`;
+      }
+    }
+    return `/${baseSegment}`;
+  }
+
+  return `/${parts.join("/")}`;
+}

@@ -27,12 +27,27 @@ Options -Indexes
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.*?)\.html[\s?] [NC]
     RewriteRule ^ /%1/ [R=301,L]
 
-    # 5. Serve existing directories and files directly
+    # 5. Friendly Page Aliases (support with or without language prefix)
+    RewriteRule ^(ar/)?الفلاتر/?$ /ar/products/ [L,QSA]
+    RewriteRule ^ar/الفلاتر/(.*)$ /ar/products/$1 [L,QSA]
+    RewriteRule ^الفلاتر/(.*)$ /ar/products/$1 [L,QSA]
+    RewriteRule ^(en/)?filters/?$ /en/products/ [L,QSA]
+    RewriteRule ^en/filters/(.*)$ /en/products/$1 [L,QSA]
+    RewriteRule ^filters/(.*)$ /en/products/$1 [L,QSA]
+    RewriteRule ^(ar/)?اتصل-بنا/?$ /ar/contact/ [L,QSA]
+    RewriteRule ^(ar/)?عملاؤنا/?$ /ar/clients/ [L,QSA]
+    RewriteRule ^(ar/)?الوظائف/?$ /ar/careers/ [L,QSA]
+    RewriteRule ^(ar/)?المنتجات/?$ /ar/products/ [L,QSA]
+    RewriteRule ^ar/المنتجات/(.*)$ /ar/products/$1 [L,QSA]
+    RewriteRule ^المنتجات/(.*)$ /ar/products/$1 [L,QSA]
+    RewriteRule ^(ar/)?اعمال-التكييف/?$ /ar/products/ [L,QSA]
+
+    # 6. Serve existing directories and files directly
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
 
-    # 6. Fallback routing for clean URLs (look for /file.html)
+    # 7. Fallback routing for clean URLs (look for /file.html)
     RewriteCond %{REQUEST_FILENAME}.html -f
     RewriteRule ^(.*)$ $1.html [L]
 </IfModule>

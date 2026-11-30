@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import NextLink from "next/link";
 import { Link, usePathname } from "@/i18n/routing";
 import { useTranslations, useLocale } from "next-intl";
 import { productsData } from "@/data/products";
@@ -165,11 +166,15 @@ export default function Navbar() {
                         const hasSub = cat.subProducts && cat.subProducts.length > 0;
                         const isRightColumn = isRtl ? idx % 2 === 0 : idx % 2 === 1;
                         const openToRight = isRightColumn;
+                        const catSlug = locale === "ar" ? (cat.slugAr || cat.id) : cat.id;
+                        const catHref = locale === "ar"
+                          ? `/الفلاتر/${catSlug}`
+                          : `/filters/${catSlug}`;
 
                         return (
                           <div key={idx} className="group relative">
-                            <Link
-                              href={`/products/${cat.id}`}
+                            <NextLink
+                              href={`/${locale}${catHref}`}
                               onClick={() => setProductsDropdownOpen(false)}
                               className="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-all w-full"
                             >
@@ -182,7 +187,7 @@ export default function Navbar() {
                               {hasSub && (
                                 <ChevronLeft className={`w-4 h-4 text-slate-400 ${openToRight ? "rotate-180" : ""}`} />
                               )}
-                            </Link>
+                            </NextLink>
 
                             {/* Flyout Menu */}
                             {hasSub && (
@@ -191,19 +196,25 @@ export default function Navbar() {
                                   } w-64 bg-white border border-slate-200 rounded-2xl shadow-2xl p-2 z-50`}
                               >
                                 <div className="flex flex-col gap-1">
-                                  {cat.subProducts?.map((sub, subIdx) => (
-                                    <Link
-                                      key={subIdx}
-                                      href={`/products/${cat.id}/${sub.id}`}
-                                      onClick={() => setProductsDropdownOpen(false)}
-                                      className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-all group/sub"
-                                    >
-                                      <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover/sub:bg-blue-600 transition-colors"></span>
-                                      <span className="text-sm font-bold text-slate-600 group-hover/sub:text-blue-600 transition-colors">
-                                        {locale === "ar" ? sub.nameAr : sub.nameEn}
-                                      </span>
-                                    </Link>
-                                  ))}
+                                  {cat.subProducts?.map((sub, subIdx) => {
+                                    const subSlug = locale === "ar" ? (sub.slugAr || sub.id) : sub.id;
+                                    const subHref = locale === "ar"
+                                      ? `/الفلاتر/${catSlug}/${subSlug}`
+                                      : `/filters/${catSlug}/${subSlug}`;
+                                    return (
+                                      <NextLink
+                                        key={subIdx}
+                                        href={`/${locale}${subHref}`}
+                                        onClick={() => setProductsDropdownOpen(false)}
+                                        className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 transition-all group/sub"
+                                      >
+                                        <span className="w-1.5 h-1.5 rounded-full bg-slate-300 group-hover/sub:bg-blue-600 transition-colors"></span>
+                                        <span className="text-sm font-bold text-slate-600 group-hover/sub:text-blue-600 transition-colors">
+                                          {locale === "ar" ? sub.nameAr : sub.nameEn}
+                                        </span>
+                                      </NextLink>
+                                    );
+                                  })}
                                 </div>
                               </div>
                             )}
@@ -308,10 +319,15 @@ export default function Navbar() {
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden mt-2 space-y-4"
                     >
-                      {productsData.map((cat, idx) => (
+                      {productsData.map((cat, idx) => {
+                        const catSlug = locale === "ar" ? (cat.slugAr || cat.id) : cat.id;
+                        const catHref = locale === "ar"
+                          ? `/الفلاتر/${catSlug}`
+                          : `/filters/${catSlug}`;
+                        return (
                         <div key={idx} className="flex flex-col gap-2">
-                          <Link
-                            href={`/products/${cat.id}`}
+                          <NextLink
+                            href={`/${locale}${catHref}`}
                             onClick={() => {
                               setMobileMenuOpen(false);
                               setMobileProductsOpen(false);
@@ -322,13 +338,18 @@ export default function Navbar() {
                             <span className="text-base font-bold text-slate-800 group-hover:text-blue-600 transition-colors">
                               {locale === "ar" ? cat.nameAr : cat.nameEn}
                             </span>
-                          </Link>
+                          </NextLink>
                           {cat.subProducts && cat.subProducts.length > 0 && (
                             <div className={`flex flex-col gap-2 ${isRtl ? "pr-11" : "pl-11"}`}>
-                              {cat.subProducts.map((sub, subIdx) => (
-                                <Link
+                              {cat.subProducts.map((sub, subIdx) => {
+                                const subSlug = locale === "ar" ? (sub.slugAr || sub.id) : sub.id;
+                                const subHref = locale === "ar"
+                                  ? `/الفلاتر/${catSlug}/${subSlug}`
+                                  : `/filters/${catSlug}/${subSlug}`;
+                                return (
+                                <NextLink
                                   key={subIdx}
-                                  href={`/products/${cat.id}/${sub.id}`}
+                                  href={`/${locale}${subHref}`}
                                   onClick={() => {
                                     setMobileMenuOpen(false);
                                     setMobileProductsOpen(false);
@@ -336,12 +357,12 @@ export default function Navbar() {
                                   className="text-sm font-medium text-slate-500 hover:text-blue-600 transition-colors py-1"
                                 >
                                   {locale === "ar" ? sub.nameAr : sub.nameEn}
-                                </Link>
-                              ))}
+                                </NextLink>
+                              ); })}
                             </div>
                           )}
                         </div>
-                      ))}
+                      ); })}
                     </motion.div>
                   )}
                 </AnimatePresence>
