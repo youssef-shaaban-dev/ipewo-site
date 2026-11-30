@@ -27,8 +27,15 @@ export function generateStaticParams() {
           slug: sub.slugEn || sub.id,
         });
 
-        // Arabic localized
+        // Arabic localized - Raw UTF-8
         if (cat.slugAr && sub.slugAr) {
+          result.push({
+            locale: "ar",
+            section: "الفلاتر",
+            category: cat.slugAr,
+            slug: sub.slugAr,
+          });
+          // Arabic localized - Percent Encoded
           result.push({
             locale: "ar",
             section: encodeURIComponent("الفلاتر"),
@@ -38,6 +45,12 @@ export function generateStaticParams() {
         }
 
         // Arabic fallback IDs
+        result.push({
+          locale: "ar",
+          section: "الفلاتر",
+          category: cat.id,
+          slug: sub.id,
+        });
         result.push({
           locale: "ar",
           section: encodeURIComponent("الفلاتر"),

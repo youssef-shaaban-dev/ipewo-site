@@ -9,6 +9,7 @@ import { notFound } from "next/navigation";
 
 export function generateStaticParams() {
   return [
+    { locale: "ar", section: "الفلاتر" },
     { locale: "ar", section: encodeURIComponent("الفلاتر") },
     { locale: "en", section: "filters" },
   ];
